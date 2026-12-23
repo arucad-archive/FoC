@@ -1,5 +1,36 @@
 const username = "arucad-archive";
-const repo = "FoC";
+
+const FACULTIES = {
+    foc: {
+        title: "Faculty of Communication",
+        repo: "FoC",
+        projectsPath: "content/projects",
+        finalsPath: "content/finals"
+    },
+    art: {
+        title: "Faculty 2",
+        repo: "FoC",
+        projectsPath: "content/art/projects",
+        finalsPath: "content/art/finals"
+    },
+    design: {
+        title: "Faculty 3",
+        repo: "FoC",
+        projectsPath: "content/design/projects",
+        finalsPath: "content/design/finals"
+    },
+    music: {
+        title: "Faculty 4",
+        repo: "FoC",
+        projectsPath: "content/music/projects",
+        finalsPath: "content/music/finals"
+    }
+};
+
+const params = new URLSearchParams(window.location.search);
+const facultyKey = (params.get("faculty") || "foc").toLowerCase();
+const currentFaculty = FACULTIES[facultyKey] || FACULTIES.foc;
+const repo = currentFaculty.repo;
 
 let allProjects = [];     
 let filteredProjects = []; 
@@ -23,9 +54,24 @@ function slugify(text) {
         .replace(/\-\-+/g, '-');        // Replace multiple - with single -
 }
 
+function applyFacultyHeader() {
+    const titleEl = document.querySelector("[data-faculty-title]");
+    if (titleEl) {
+        titleEl.textContent = currentFaculty.title;
+    }
+    if (document.getElementById("portfolio-grid")) {
+        document.title = `${currentFaculty.title} — ARUCAD Archive`;
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-    setupIntersectionObserver();
-    fetchProjects();
+    applyFacultyHeader();
+
+    // Only run the portfolio grid loader on faculty pages
+    if (document.getElementById("portfolio-grid")) {
+        setupIntersectionObserver();
+        fetchProjects();
+    }
     
     // Bind Fancybox 5 with isolated items and disabled navigation arrows
     if (typeof Fancybox !== "undefined") {
@@ -60,10 +106,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function fetchProjects() {
-    console.log("Fetching projects from GitHub...");
+    console.log(`Fetching projects for ${currentFaculty.title} (${repo})...`);
 
-    const projectsFolder = `https://api.github.com/repos/${username}/${repo}/contents/content/projects`;
-    const finalsFolder   = `https://api.github.com/repos/${username}/${repo}/contents/content/finals`;
+    const projectsFolder = `https://api.github.com/repos/${username}/${repo}/contents/${currentFaculty.projectsPath}`;
+    const finalsFolder   = `https://api.github.com/repos/${username}/${repo}/contents/${currentFaculty.finalsPath}`;
 
     Promise.allSettled([
         fetch(projectsFolder).then(res => res.ok ? res.json() : []),
