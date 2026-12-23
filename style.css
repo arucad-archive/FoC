@@ -136,7 +136,7 @@ nav a:hover {
 .faculty-tile img {
     width: 100%;
     height: auto;
-    aspect-ratio: 1 / 2;
+    aspect-ratio: 1 / 1.7;
     object-fit: cover;
     border-radius: 6px;
     margin-bottom: 15px;
@@ -526,7 +526,7 @@ footer {
 
     .faculty-tile img {
         height: auto;
-        aspect-ratio: 1 / 2;
+        aspect-ratio: 1 / 1.7;
     }
 
     .portfolio-grid {
