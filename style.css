@@ -148,7 +148,7 @@ nav a:hover {
     font-size: 1.2rem;
     font-weight: 500;
     line-height: 1.4;
-    margin-bottom: 8px;
+    /* margin-bottom: 8px; */
     color: var(--text-color);
 }
 
@@ -401,7 +401,7 @@ embed-pdf {
 
 /* Footer Section */
 footer {
-    margin-top: 80px;
+    margin-top: 10px;
     padding-top: 20px;
     border-top: 1px solid var(--border-color);
     color: var(--muted-color);
