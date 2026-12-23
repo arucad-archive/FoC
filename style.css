@@ -521,7 +521,7 @@ footer {
 
     .faculty-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 10px;
     }
 
     .faculty-tile img {
