@@ -526,7 +526,7 @@ footer {
 
     .faculty-tile img {
         height: auto;
-        aspect-ratio: 1 / 0.5;
+        aspect-ratio: 1 / 0.2;
     }
 
     .portfolio-grid {
