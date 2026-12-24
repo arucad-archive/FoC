@@ -8,19 +8,19 @@ const FACULTIES = {
         finalsPath: "content/finals"
     },
     art: {
-        title: "Faculty 2",
+        title: "Faulty of Arts",
         repo: "FoC",
         projectsPath: "content/art/projects",
         finalsPath: "content/art/finals"
     },
     design: {
-        title: "Faculty 3",
+        title: "Faculty of Design",
         repo: "FoC",
         projectsPath: "content/design/projects",
         finalsPath: "content/design/finals"
     },
     music: {
-        title: "Faculty 4",
+        title: "Faculty of Music and Performing Arts",
         repo: "FoC",
         projectsPath: "content/music/projects",
         finalsPath: "content/music/finals"
